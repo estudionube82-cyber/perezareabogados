@@ -4,7 +4,7 @@ from urllib.parse import quote
 from content import *
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-PREVIEW = True  # vista previa: noindex
+PREVIEW = False  # producción (True = vista previa noindex)
 
 def wa(text=None):
     return f"https://wa.me/{WA}" + (f"?text={quote(text)}" if text else "")
@@ -35,7 +35,8 @@ LEGAL_SCHEMA = {
 
 def head(title, desc, path, extra_schema=None):
     canon = SITE + path
-    robots = '<meta name="robots" content="noindex, nofollow" />' if PREVIEW else '<meta name="robots" content="index, follow" />'
+    # Notas siguen como borrador hasta que Joche las apruebe: noindex aunque el sitio esté en producción
+    robots = '<meta name="robots" content="noindex, nofollow" />' if PREVIEW else ('<meta name="robots" content="noindex, follow" />' if path.startswith("/notas") else '<meta name="robots" content="index, follow" />')
     schemas = [LEGAL_SCHEMA] + ([extra_schema] if extra_schema else [])
     sj = "\n".join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>' for s in schemas)
     t, d = html.escape(title), html.escape(desc)
@@ -353,7 +354,7 @@ def nota_page(n):
     write(f"/notas/{n['slug']}/", head(f"{n['title']} | Pérez Aré Abogados", n["desc"], f"/notas/{n['slug']}/", art_schema) + body + foot())
 
 def extras():
-    urls = ["/"] + [f"/{f['slug']}/" for f in FUEROS] + ["/notas/"]
+    urls = ["/"] + [f"/{f['slug']}/" for f in FUEROS]  # /notas/ fuera hasta aprobar las notas
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n"
     open(os.path.join(OUT, "sitemap.xml"), "w").write(sm)
     open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")

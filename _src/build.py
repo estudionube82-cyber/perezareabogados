@@ -164,6 +164,7 @@ def home():
 <div><h2>En qué podemos ayudarte.</h2><p class="sec__sub">En cada área vas a encontrar qué casos tomamos, qué traer a la primera consulta y los plazos que no conviene dejar pasar.</p></div>
 </div>
 <div class="cards cards--5" style="grid-column: 1 / -1">{cards}</div>
+<p class="calc-strip" style="grid-column: 1 / -1"><span class="eyebrow">Calculadoras orientativas</span><a class="ulink" href="/calculadora-art/">Accidente de trabajo</a><a class="ulink" href="/calculadora-transito/">Accidente de tránsito</a></p>
 </div>
 </section>
 
@@ -261,7 +262,7 @@ def fuero_page(f):
 <section class="sec" id="casos">
 <div class="wrap grid">
 <div class="sec__aside"><p class="sec__num">01</p><p class="eyebrow">Casos</p></div>
-<div class="sec__main"><h2>Qué casos tomamos.</h2>{casos}</div>
+<div class="sec__main"><h2>Qué casos tomamos.</h2>{casos}{calc_link_block(f)}</div>
 </div>
 </section>
 
@@ -353,8 +354,155 @@ def nota_page(n):
 '''
     write(f"/notas/{n['slug']}/", head(f"{n['title']} | Pérez Aré Abogados", n["desc"], f"/notas/{n['slug']}/", art_schema) + body + foot())
 
+# ---------- Calculadoras ----------
+AVISO = "Es una estimación orientativa. No es asesoramiento ni garantiza un resultado; cada caso depende de la prueba y de la pericia."
+
+def calc_link_block(f):
+    if "calc" not in f: return ""
+    href, t, d = f["calc"]
+    return f'<a class="calc-link" href="{href}"><span class="eyebrow">Herramienta</span><span class="calc-link__t">{html.escape(t)}</span><span class="calc-link__d">{html.escape(d)}</span></a>'
+
+def calc_cta(wa_text):
+    return f'''<section class="sec sec--dark" id="contacto">
+<div class="wrap grid">
+<div class="sec__aside"><p class="sec__num">03</p><p class="eyebrow">Tu caso</p></div>
+<div class="sec__main">
+<div><h2>El número final depende de la prueba.</h2><p class="sec__sub">Contanos qué pasó y te decimos cómo seguir. La consulta tiene honorarios: te los informamos antes de coordinar.</p></div>
+<div class="btns"><a class="btn" href="{FORM}" target="_blank" rel="noopener">Contanos tu caso</a><a class="btn btn--ghost" href="{wa(wa_text)}" target="_blank" rel="noopener">Escribir por WhatsApp</a></div>
+</div>
+</div>
+</section>'''
+
+def calc_page(path, title, desc, eyebrow, h1, lede, form_html, result_html, how_html, wa_text, back):
+    body = f'''{bar()}
+<main id="contenido">
+<section class="page-hero">
+<div class="wrap">
+<a class="crumb" href="{back[0]}">← {html.escape(back[1])}</a>
+<p class="eyebrow">{html.escape(eyebrow)}</p>
+<h1>{html.escape(h1)}</h1>
+<p class="lede">{html.escape(lede)}</p>
+</div>
+</section>
+<div class="banner banner--calc" role="note"><div class="wrap"><strong>Importante.</strong> {html.escape(AVISO)}</div></div>
+
+<section class="sec" id="calculadora">
+<div class="wrap grid">
+<div class="sec__aside"><p class="sec__num">01</p><p class="eyebrow">Calculadora</p></div>
+<div class="sec__main">
+<div class="calc">
+<form class="calc__form" novalidate>{form_html}
+<p class="calc__priv">El cálculo se hace en tu navegador. No guardamos ni enviamos ningún dato.</p>
+</form>
+<div class="calc__out" aria-live="polite">{result_html}</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec sec--warm" id="como-se-calcula">
+<div class="wrap grid">
+<div class="sec__aside"><p class="sec__num">02</p><p class="eyebrow">Cómo se calcula</p></div>
+<div class="sec__main">{how_html}</div>
+</div>
+</section>
+
+{calc_cta(wa_text)}
+</main>
+'''
+    page = head(title, desc, path) + body + foot()
+    page = page.replace('<script src="/assets/site.js" defer></script>', '<script src="/assets/site.js" defer></script>\n<script src="/assets/calc.js" defer></script>')
+    write(path, page)
+
+def field(id_, label, inp, hint=""):
+    h = f'<p class="field__hint" id="{id_}-h">{hint}</p>' if hint else ""
+    return f'<div class="field"><label for="{id_}">{label}</label>{inp}{h}</div>'
+
+def money_input(id_):
+    return f'<div class="field__money"><span aria-hidden="true">$</span><input id="{id_}" name="{id_}" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-describedby="{id_}-h" required /></div>'
+
+def pct_block(ranges):
+    opts = "".join(f'<option value="{v}">{html.escape(l)}</option>' for v, l in ranges)
+    return f'''<fieldset class="field field--set"><legend>¿Sabés el porcentaje de incapacidad?</legend>
+<div class="seg"><label><input type="radio" name="sabe" value="si" checked /> <span>Sí</span></label><label><input type="radio" name="sabe" value="no" /> <span>No, todavía no</span></label></div>
+<div class="field" data-when="si"><label for="pct">Porcentaje de incapacidad</label><div class="field__pct"><input id="pct" name="pct" type="number" inputmode="decimal" min="1" max="100" step="0.1" placeholder="10" aria-describedby="pct-h" /><span aria-hidden="true">%</span></div><p class="field__hint" id="pct-h">El que fijó la comisión médica, la ART o una pericia. Mostramos un margen alrededor, porque puede cambiar.</p></div>
+<div class="field" data-when="no" hidden><label for="rango">Gravedad aproximada</label><select id="rango" name="rango">{opts}</select><p class="field__hint">Son rangos orientativos. El porcentaje real lo define la comisión médica o la pericia.</p></div>
+</fieldset>'''
+
+def calc_art():
+    P = ART_PISO
+    fmt = lambda n: f"{n:,}".replace(",", ".")
+    form = (field("vib", "Sueldo bruto mensual promedio", money_input("vib"), "El promedio de lo que cobrabas en bruto el último año, antes de descuentos.")
+            + field("edad", "Edad al momento del accidente", '<input id="edad" name="edad" type="number" inputmode="numeric" min="16" max="90" placeholder="40" required />')
+            + pct_block([("1-10", "Leve (hasta 10 %)"), ("10-30", "Moderada (10 a 30 %)"), ("30-50", "Importante (30 a 50 %)"), ("50.1-65.9", "Grave (más de 50 % y menos de 66 %)"), ("66-100", "Total (66 % o más)")])
+            + '''<fieldset class="field field--set"><legend>¿Fue en el camino de ida o vuelta del trabajo (in itinere)?</legend>
+<div class="seg"><label><input type="radio" name="itinere" value="no" checked /> <span>No, fue en el trabajo</span></label><label><input type="radio" name="itinere" value="si" /> <span>Sí, en el trayecto</span></label></div></fieldset>
+<button class="btn" type="submit">Calcular</button>''')
+    result = f'''<div class="calc__empty"><p class="eyebrow">Resultado</p><p>Completá los datos para ver un rango orientativo.</p></div>
+<div class="calc__res" hidden data-calc="art" data-piso="{P['piso_ilp']}" data-adic-parcial="{P['adic_parcial']}" data-adic-total="{P['adic_total']}" data-min-art3="{P['min_art3_total']}">
+<p class="eyebrow">Rango orientativo</p>
+<p class="calc__range"><span data-out="lo"></span><span class="calc__sep">a</span><span data-out="hi"></span></p>
+<p class="calc__basis" data-out="basis"></p>
+<table class="calc__tbl"><thead><tr><th scope="col">Concepto</th><th scope="col">Desde</th><th scope="col">Hasta</th></tr></thead><tbody data-out="rows"></tbody></table>
+<p class="calc__msg" data-out="msg"></p>
+<p class="calc__aviso">{html.escape(AVISO)}</p>
+</div>'''
+    how = f'''<div><h2>La fórmula de la Ley de Riesgos del Trabajo.</h2><p class="sec__sub">Es la tarifa que paga la ART. Se compara con un piso mínimo y se cobra el monto más alto.</p></div>
+<table class="sheet"><tbody>
+<tr><th scope="row">Fórmula</th><td><p class="mono">53 × sueldo mensual × % de incapacidad × (65 ÷ edad)</p><p>Ley 24.557, art. 14, ap. 2, inc. a). Si la incapacidad es total (66 % o más), no se multiplica por el porcentaje (art. 15, ap. 2).</p></td></tr>
+<tr><th scope="row">Piso mínimo</th><td><p class="mono">$ {fmt(P['piso_ilp'])} × % de incapacidad</p><p>{P['norma']} (Boletín Oficial del {P['bo']}), para accidentes o enfermedades cuya primera manifestación sea entre el {P['desde']} y el {P['hasta']}. Se actualiza cada seis meses por RIPTE. Si tu accidente fue antes, rige el piso de esa fecha.</p></td></tr>
+<tr><th scope="row">20 % adicional</th><td><p>Se suma un 20 % por otros daños. No corresponde cuando el accidente fue en el trayecto (in itinere).</p><p>Ley 26.773, art. 3.</p></td></tr>
+<tr><th scope="row">Compensación adicional</th><td><p>Si la incapacidad es mayor al 50 % y menor al 66 %, se suman $ {fmt(P['adic_parcial'])}. Si es total, $ {fmt(P['adic_total'])}.</p><p>Ley 24.557, art. 11, ap. 4, según {P['norma']}.</p></td></tr>
+<tr><th scope="row">Qué no incluye</th><td><p>Intereses, salarios caídos, prestaciones médicas ni un reclamo por la vía civil. Tampoco descuenta lo que la ART ya te haya pagado.</p></td></tr>
+</tbody></table>
+<aside class="quote" aria-label="Daño psicológico"><p class="eyebrow">Daño psicológico</p><div><p><strong>Un accidente también puede dejar secuelas psicológicas.</strong>En el estudio trabaja un abogado que además es psicólogo y perito: sabemos cómo se prueba ese daño y cómo se discute el porcentaje.</p></div></aside>'''
+    calc_page("/calculadora-art/",
+              "Calculadora de indemnización por accidente de trabajo (ART) | Pérez Aré Abogados",
+              "Calculá un rango orientativo de la indemnización por accidente de trabajo o enfermedad profesional según la Ley 24.557, con el piso mínimo vigente de la SRT.",
+              "Laboral · Accidentes de trabajo", "Calculadora de accidente de trabajo",
+              "Un rango aproximado de lo que puede corresponder por una incapacidad permanente, según la tarifa de la Ley de Riesgos del Trabajo.",
+              form, result, how, "Hola, usé la calculadora de accidente de trabajo y quiero consultar mi caso.", ("/laboral/", "Laboral"))
+
+def calc_transito():
+    form = (field("edad", "Edad", '<input id="edad" name="edad" type="number" inputmode="numeric" min="16" max="74" placeholder="35" required />')
+            + field("ing", "Ingreso mensual", money_input("ing"), "Lo que ganabas por mes antes del accidente. Si no tenés ingresos formales, poné un estimado: igual se reclama.")
+            + '''<fieldset class="field field--set"><legend>¿Cobrás aguinaldo?</legend>
+<div class="seg"><label><input type="radio" name="sac" value="si" checked /> <span>Sí</span></label><label><input type="radio" name="sac" value="no" /> <span>No</span></label></div></fieldset>'''
+            + pct_block([("1-10", "Leve (hasta 10 %)"), ("10-30", "Moderada (10 a 30 %)"), ("30-50", "Importante (30 a 50 %)"), ("50-100", "Grave (más de 50 %)")]).replace("¿Sabés el porcentaje de incapacidad?", "¿Sabés el porcentaje de incapacidad física?")
+            + '''<fieldset class="field field--set"><legend>¿Te quedaron secuelas psicológicas?</legend>
+<p class="field__hint">Por ejemplo: miedo a manejar o a cruzar la calle, insomnio, angustia, sobresaltos.</p>
+<div class="seg seg--3"><label><input type="radio" name="psi" value="no" checked /> <span>No</span></label><label><input type="radio" name="psi" value="leve" /> <span>Leves</span></label><label><input type="radio" name="psi" value="moderado" /> <span>Moderadas</span></label></div></fieldset>
+<button class="btn" type="submit">Calcular</button>''')
+    result = f'''<div class="calc__empty"><p class="eyebrow">Resultado</p><p>Completá los datos para ver un rango orientativo.</p></div>
+<div class="calc__res" hidden data-calc="transito">
+<p class="eyebrow">Incapacidad sobreviniente · rango orientativo</p>
+<p class="calc__range"><span data-out="lo"></span><span class="calc__sep">a</span><span data-out="hi"></span></p>
+<p class="calc__basis" data-out="basis"></p>
+<table class="calc__tbl"><thead><tr><th scope="col">Dato</th><th scope="col">Desde</th><th scope="col">Hasta</th></tr></thead><tbody data-out="rows"></tbody></table>
+<div class="calc__extra"><p class="eyebrow">Además se reclaman</p><ul data-out="extra"></ul></div>
+<p class="calc__aviso">{html.escape(AVISO)}</p>
+</div>'''
+    how = '''<div><h2>La incapacidad sobreviniente, como renta capitalizada.</h2><p class="sec__sub">Se calcula el capital que, invertido a una tasa pura, compensaría lo que la incapacidad te resta por año hasta el final de tu vida productiva. Es el criterio de fórmulas como Vuoto y Méndez.</p></div>
+<table class="sheet"><tbody>
+<tr><th scope="row">Fórmula</th><td><p class="mono">A × (1 − (1 + i)<sup>−n</sup>) ÷ i</p><p>Código Civil y Comercial, art. 1746.</p></td></tr>
+<tr><th scope="row">A</th><td><p>Ingreso anual × porcentaje de incapacidad. El ingreso anual es el mensual por 13 si cobrás aguinaldo, o por 12 si no.</p></td></tr>
+<tr><th scope="row">i</th><td><p>4 % anual, una tasa pura que usan muchos tribunales.</p></td></tr>
+<tr><th scope="row">n</th><td><p>Años que faltan hasta los 75.</p></td></tr>
+<tr><th scope="row">Qué no incluye</th><td><p>Daño psicológico, daño moral, gastos médicos y de traslado, tratamiento futuro, daños al vehículo ni intereses. Cada juzgado aplica su propio criterio y puede usar otra fórmula, otra edad límite u otra tasa.</p></td></tr>
+</tbody></table>
+<div class="prose"><h3 class="calc__h3">Daño psicológico y daño moral</h3>
+<p>Un choque puede dejar secuelas que no se ven: miedo a manejar o a viajar, insomnio, angustia, irritabilidad. Si se prueban, se reclaman: la incapacidad psíquica que determine la pericia, el costo del tratamiento y el daño moral, que es el sufrimiento que causó el hecho.</p>
+<p>No damos una cifra para estos rubros porque dependen de la pericia psicológica y del criterio de cada juzgado.</p></div>
+<aside class="quote" aria-label="Daño psicológico"><p class="eyebrow">Daño psicológico</p><div><p><strong>Este daño hay que probarlo bien.</strong>En el estudio trabaja un abogado que además es psicólogo y perito: sabemos cómo se prueba el daño psicológico y qué mira una pericia.</p></div></aside>'''
+    calc_page("/calculadora-transito/",
+              "Calculadora de indemnización por accidente de tránsito | Pérez Aré Abogados",
+              "Calculá un rango orientativo de la incapacidad sobreviniente por un accidente de tránsito con la fórmula de renta capitalizada (art. 1746 CCyC).",
+              "Accidentes de tránsito", "Calculadora de accidente de tránsito",
+              "Un rango aproximado de la incapacidad sobreviniente por las lesiones de un choque o un atropello.",
+              form, result, how, "Hola, usé la calculadora de accidente de tránsito y quiero consultar mi caso.", ("/transito/", "Accidentes de tránsito"))
+
 def extras():
-    urls = ["/"] + [f"/{f['slug']}/" for f in FUEROS]  # /notas/ fuera hasta aprobar las notas
+    urls = ["/"] + [f"/{f['slug']}/" for f in FUEROS] + ["/calculadora-art/", "/calculadora-transito/"]  # /notas/ fuera hasta aprobar las notas
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n"
     open(os.path.join(OUT, "sitemap.xml"), "w").write(sm)
     open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
@@ -369,5 +517,7 @@ home()
 for f in FUEROS: fuero_page(f)
 notas_index()
 for n in NOTAS: nota_page(n)
+calc_art()
+calc_transito()
 extras()
 print("ok")

@@ -44,6 +44,7 @@ FUEROS = [
     "lede": "Trabajamos con quien perdió el trabajo o se lesionó trabajando. Del telegrama a la comisión médica y, si hace falta, al juicio.",
     "card": "Despidos, trabajo en negro, liquidaciones impagas, ART y comisión médica.",
     "wa": "Hola, quiero hacer una consulta laboral (despido o accidente de trabajo).",
+    "calc": ("/calculadora-art/", "Calculadora orientativa de accidente de trabajo", "Con tu sueldo, tu edad y el porcentaje de incapacidad, un rango aproximado de la indemnización de la ART."),
     "casos_cols": [
       ("Despidos", [
         "Despido sin causa, o con una causa que no corresponde.",
@@ -78,6 +79,7 @@ FUEROS = [
     "lede": "Reclamamos por las lesiones y los daños de un choque o un atropello, frente al responsable y su aseguradora.",
     "card": "Lesiones de conductores, acompañantes, peatones, ciclistas y pasajeros.",
     "wa": "Hola, quiero hacer una consulta por un accidente de tránsito.",
+    "calc": ("/calculadora-transito/", "Calculadora orientativa de accidente de tránsito", "Con tu edad, tus ingresos y el porcentaje de incapacidad, un rango aproximado de la incapacidad sobreviniente."),
     "casos": [
       "Lesiones como conductor, acompañante, peatón, ciclista o motociclista.",
       "Pasajeros de colectivo, taxi, remís o auto de aplicación.",
@@ -327,3 +329,19 @@ NOTAS = [
 </ul>
 """},
 ]
+
+FORM = "https://docs.google.com/forms/d/e/1FAIpQLScoIMrRjLfTHnq2oZt1l8ixjAKGJv8gy3UeQBbtg_SwzvR-KA/viewform"
+
+# Calculadoras: constantes legales. Verificar cada semestre (marzo y septiembre).
+# Res. SRT 39/2026 (RESOL-2026-39-APN-SRT#MCH, B.O. 02/09/2026), vigente 01/09/2026 a 28/02/2027.
+# https://www.boletinoficial.gob.ar/detalleAviso/primera/346792/20260902
+ART_PISO = {
+  "norma": "Res. SRT 39/2026",
+  "bo": "02/09/2026",
+  "desde": "01/09/2026",
+  "hasta": "28/02/2027",
+  "piso_ilp": 114354110,          # art. 2: art. 14 ap. 2 a) y b) LRT, por el % de ILP; art. 3: art. 15 ap. 2 (total)
+  "adic_parcial": 50824055,       # art. 1: art. 11 ap. 4 a) LRT (incapacidad > 50 % y < 66 %)
+  "adic_total": 63530069,         # art. 1: art. 11 ap. 4 b) LRT (incapacidad total)
+  "min_art3_total": 21656176,     # art. 4: mínimo del art. 3 Ley 26.773 en incapacidad total
+}

@@ -11,7 +11,7 @@ PSICO = "https://estudiopsicojuridico.com.ar/"
 FUEROS = [
   {
     "slug": "penal", "n": "01", "name": "Derecho penal", "short": "Penal",
-    "title": "Abogado penalista en CABA y Provincia de Buenos Aires | Pérez Aré Abogados",
+    "title": "Abogado penalista en CABA y Provincia de Buenos Aires | Pérez Aré & Horacek Abogados",
     "desc": "Defensa penal y querella en CABA y Provincia de Buenos Aires: detenciones, citaciones a declarar, excarcelaciones y juicio. Estudio Pérez Aré, Chivilcoy.",
     "lede": "Defendemos a personas imputadas en una causa penal y representamos a víctimas que quieren ser parte del proceso.",
     "card": "Detenciones, citaciones a declarar, excarcelaciones, juicio y querella.",
@@ -39,7 +39,7 @@ FUEROS = [
   },
   {
     "slug": "laboral", "n": "02", "name": "Laboral: despidos y accidentes de trabajo", "short": "Laboral",
-    "title": "Abogado laboral: despidos y accidentes de trabajo (ART) | Pérez Aré Abogados",
+    "title": "Abogado laboral: despidos y accidentes de trabajo (ART) | Pérez Aré & Horacek Abogados",
     "desc": "Despidos, trabajo no registrado, liquidaciones impagas y accidentes de trabajo con la ART. Comisión médica y juicio en CABA y Provincia de Buenos Aires.",
     "lede": "Trabajamos con quien perdió el trabajo o se lesionó trabajando. Del telegrama a la comisión médica y, si hace falta, al juicio.",
     "card": "Despidos, trabajo en negro, liquidaciones impagas, ART y comisión médica.",
@@ -73,7 +73,7 @@ FUEROS = [
   },
   {
     "slug": "transito", "n": "03", "name": "Accidentes de tránsito", "short": "Tránsito",
-    "title": "Abogado de accidentes de tránsito en CABA y Provincia de Buenos Aires | Pérez Aré Abogados",
+    "title": "Abogado de accidentes de tránsito en CABA y Provincia de Buenos Aires | Pérez Aré & Horacek Abogados",
     "desc": "Reclamos por lesiones y daños en accidentes de tránsito: conductores, acompañantes, peatones, ciclistas y pasajeros. Mediación y juicio contra la aseguradora.",
     "lede": "Reclamamos por las lesiones y los daños de un choque o un atropello, frente al responsable y su aseguradora.",
     "card": "Lesiones de conductores, acompañantes, peatones, ciclistas y pasajeros.",
@@ -100,7 +100,7 @@ FUEROS = [
   },
   {
     "slug": "familia", "n": "04", "name": "Familia", "short": "Familia",
-    "title": "Abogado de familia: divorcio, alimentos y cuidado de los hijos | Pérez Aré Abogados",
+    "title": "Abogado de familia: divorcio, alimentos y cuidado de los hijos | Pérez Aré & Horacek Abogados",
     "desc": "Divorcio, cuota alimentaria, cuidado personal y régimen de comunicación, compensación económica y violencia familiar en CABA y Provincia de Buenos Aires.",
     "lede": "Divorcios, cuota alimentaria y acuerdos sobre los hijos. Buscamos acuerdos cuando se puede y litigamos cuando no.",
     "card": "Divorcio, cuota alimentaria, cuidado de los hijos y violencia familiar.",
@@ -129,7 +129,7 @@ FUEROS = [
   },
   {
     "slug": "sucesiones", "n": "05", "name": "Sucesiones", "short": "Sucesiones",
-    "title": "Abogado de sucesiones en CABA y Provincia de Buenos Aires | Pérez Aré Abogados",
+    "title": "Abogado de sucesiones en CABA y Provincia de Buenos Aires | Pérez Aré & Horacek Abogados",
     "desc": "Sucesiones con o sin testamento, declaratoria de herederos, inscripción y venta de bienes, partición y conflictos entre herederos. CABA y Provincia de Buenos Aires.",
     "lede": "Hacemos la sucesión para que los bienes queden a nombre de los herederos, o se puedan vender.",
     "card": "Declaratoria de herederos, inscripción y venta de bienes, partición.",

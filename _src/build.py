@@ -18,7 +18,7 @@ WA_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path 
 LEGAL_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "LegalService",
-  "name": "Pérez Aré Abogados",
+  "name": "Pérez Aré & Horacek Abogados",
   "url": SITE + "/",
   "image": SITE + "/og.jpg",
   "telephone": "+5492346699176",
@@ -52,7 +52,7 @@ def head(title, desc, path, extra_schema=None):
 <link rel="canonical" href="{canon}" />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="es_AR" />
-<meta property="og:site_name" content="Pérez Aré Abogados" />
+<meta property="og:site_name" content="Pérez Aré &amp; Horacek Abogados" />
 <meta property="og:title" content="{t}" />
 <meta property="og:description" content="{d}" />
 <meta property="og:url" content="{canon}" />
@@ -76,7 +76,7 @@ def bar(home=False, current=None):
     links = "".join(f'<a href="{h}"' + (' aria-current="page"' if c and c == current else "") + f'>{l}</a>' for h, l, c in items)
     return f'''<header class="bar">
 <div class="wrap">
-<a class="brand" href="/">Pérez Aré Abogados</a>
+<a class="brand" href="/">Pérez Aré &amp; Horacek Abogados</a>
 <nav aria-label="Secciones" id="menu">{links}</nav>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
 <a class="btn" href="{wa('Hola, quiero pedir una consulta con el estudio.')}" target="_blank" rel="noopener">WhatsApp</a>
@@ -89,10 +89,10 @@ def foot():
     return f'''<footer class="foot">
 <div class="wrap">
 <div class="foot__top">
-<div><p class="foot__name">Pérez Aré Abogados</p><p>Chivilcoy, Buenos Aires · CABA y Provincia de Buenos Aires</p></div>
+<div><p class="foot__name">Pérez Aré &amp; Horacek Abogados</p><p>Chivilcoy, Buenos Aires · CABA y Provincia de Buenos Aires</p></div>
 <nav aria-label="Pie">{nav}<a href="/notas/">Notas</a><a href="{wa()}" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:{MAIL}">Mail</a><a href="{IG}" target="_blank" rel="noopener">Instagram</a><a href="{LI}" target="_blank" rel="noopener">LinkedIn</a></nav>
 </div>
-<div class="foot__legal"><p>© 2026 Pérez Aré Abogados</p><p>La información de este sitio es general y no reemplaza una consulta sobre tu caso.</p></div>
+<div class="foot__legal"><p>© 2026 Pérez Aré &amp; Horacek Abogados</p><p>La información de este sitio es general y no reemplaza una consulta sobre tu caso.</p></div>
 </div>
 </footer>
 <a class="fab" href="{wa('Hola, quiero pedir una consulta con el estudio.')}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">{WA_SVG}</a>
@@ -142,7 +142,7 @@ def home():
 <section class="hero" id="top">
 <div class="hero__copy">
 <p class="eyebrow">Estudio jurídico · Chivilcoy · CABA y Provincia de Buenos Aires</p>
-<h1>Pérez Aré Abogados</h1>
+<h1>Pérez Aré &amp; Horacek Abogados</h1>
 <p class="hero__sub">Penal, laboral, accidentes de tránsito, familia y sucesiones.</p>
 <p class="hero__sub2">Te decimos qué se puede hacer con tu caso, qué riesgos tiene y cuánto puede llevar.</p>
 <div class="notice" aria-label="Cómo pedir una consulta">
@@ -235,7 +235,7 @@ def home():
 </section>
 </main>
 '''
-    write("/", head("Pérez Aré Abogados | Penal, laboral, tránsito, familia y sucesiones · CABA y PBA",
+    write("/", head("Pérez Aré & Horacek Abogados | Penal, laboral, tránsito, familia y sucesiones · CABA y PBA",
                     "Estudio jurídico en Chivilcoy con atención en CABA y Provincia de Buenos Aires. Derecho penal, despidos y accidentes de trabajo, accidentes de tránsito, familia y sucesiones.", "/") + body + foot())
 
 # ---------- Páginas de fuero ----------
@@ -250,7 +250,7 @@ def fuero_page(f):
 <main id="contenido">
 <section class="page-hero">
 <div class="wrap">
-<a class="crumb" href="/">← Pérez Aré Abogados</a>
+<a class="crumb" href="/">← Pérez Aré &amp; Horacek Abogados</a>
 <p class="eyebrow">Área {f["n"]} · CABA y Provincia de Buenos Aires</p>
 <h1>{html.escape(f["name"])}</h1>
 <p class="lede">{html.escape(f["lede"])}</p>
@@ -309,7 +309,7 @@ def notas_index():
 <main id="contenido">
 <section class="page-hero">
 <div class="wrap">
-<a class="crumb" href="/">← Pérez Aré Abogados</a>
+<a class="crumb" href="/">← Pérez Aré &amp; Horacek Abogados</a>
 <p class="eyebrow">Notas</p>
 <h1>Notas</h1>
 <p class="lede">Textos cortos para entender tu situación antes de la consulta.</p>
@@ -321,13 +321,13 @@ def notas_index():
 </section>
 </main>
 '''
-    write("/notas/", head("Notas sobre penal, laboral, tránsito, familia y sucesiones | Pérez Aré Abogados",
+    write("/notas/", head("Notas sobre penal, laboral, tránsito, familia y sucesiones | Pérez Aré & Horacek Abogados",
                           "Notas cortas del estudio Pérez Aré sobre derecho penal, despidos, accidentes de trabajo y de tránsito, familia y sucesiones.", "/notas/") + body + foot())
 
 def nota_page(n):
     f = next(x for x in FUEROS if x["slug"] == n["fuero"])
     art_schema = {"@context": "https://schema.org", "@type": "Article", "headline": n["title"], "description": n["desc"],
-                  "author": {"@type": "Organization", "name": "Pérez Aré Abogados"}, "publisher": {"@type": "Organization", "name": "Pérez Aré Abogados"},
+                  "author": {"@type": "Organization", "name": "Pérez Aré & Horacek Abogados"}, "publisher": {"@type": "Organization", "name": "Pérez Aré & Horacek Abogados"},
                   "mainEntityOfPage": SITE + f"/notas/{n['slug']}/", "inLanguage": "es-AR"}
     body = f'''{bar(current="notas")}
 <main id="contenido">
@@ -336,7 +336,7 @@ def nota_page(n):
 <a class="crumb" href="/notas/">← Notas</a>
 <p class="eyebrow"><a href="/{f['slug']}/" style="text-decoration:none">{html.escape(f["name"])}</a></p>
 <h1 style="max-width:24ch">{html.escape(n["title"])}</h1>
-<p class="meta">Lectura de {n["min"]} minutos · Pérez Aré Abogados</p>
+<p class="meta">Lectura de {n["min"]} minutos · Pérez Aré &amp; Horacek Abogados</p>
 </div>
 </section>
 <div class="banner"><div class="wrap"><strong>Borrador de ejemplo.</strong> Texto pendiente de revisión del estudio. No publicado.</div></div>
@@ -351,7 +351,7 @@ def nota_page(n):
 </article>
 </main>
 '''
-    write(f"/notas/{n['slug']}/", head(f"{n['title']} | Pérez Aré Abogados", n["desc"], f"/notas/{n['slug']}/", art_schema) + body + foot())
+    write(f"/notas/{n['slug']}/", head(f"{n['title']} | Pérez Aré & Horacek Abogados", n["desc"], f"/notas/{n['slug']}/", art_schema) + body + foot())
 
 def extras():
     urls = ["/"] + [f"/{f['slug']}/" for f in FUEROS]  # /notas/ fuera hasta aprobar las notas
@@ -362,7 +362,7 @@ def extras():
     vj = {"cleanUrls": True, "trailingSlash": True,
           "headers": [{"source": "/(.*)", "headers": [{"key": "X-Robots-Tag", "value": "noindex, nofollow"}]}]} if PREVIEW else {"cleanUrls": True, "trailingSlash": True}
     open(os.path.join(OUT, "vercel.json"), "w").write(json.dumps(vj, indent=2) + "\n")
-    nf = head("Página no encontrada | Pérez Aré Abogados", "La página que buscás no existe.", "/404.html") + bar() + '''<main id="contenido"><section class="page-hero"><div class="wrap"><p class="eyebrow">Error 404</p><h1>Esta página no existe.</h1><p class="lede">Puede que el enlace haya cambiado.</p><div class="btns"><a class="btn" href="/">Ir al inicio</a></div></div></section></main>''' + foot()
+    nf = head("Página no encontrada | Pérez Aré & Horacek Abogados", "La página que buscás no existe.", "/404.html") + bar() + '''<main id="contenido"><section class="page-hero"><div class="wrap"><p class="eyebrow">Error 404</p><h1>Esta página no existe.</h1><p class="lede">Puede que el enlace haya cambiado.</p><div class="btns"><a class="btn" href="/">Ir al inicio</a></div></div></section></main>''' + foot()
     open(os.path.join(OUT, "404.html"), "w").write(nf)
 
 home()

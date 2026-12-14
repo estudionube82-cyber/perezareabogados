@@ -72,6 +72,7 @@ p, ul, ol, dl { margin: 0; }
 .eyebrow { font: 500 12px/1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--stone); }
 .hero .eyebrow, .page-hero .eyebrow { color: var(--on-dark-2); }
 .hero h1 { font-weight: 700; font-size: clamp(40px, 5.4vw, 72px); line-height: 0.98; letter-spacing: -0.035em; }
+.hero h1::before { content: ""; display: block; width: 0.32em; height: 0.32em; background: var(--accent-hi); margin-bottom: 0.32em; }
 .hero__sub { font: 500 clamp(19px, 1.8vw, 23px)/1.35 var(--display); letter-spacing: -0.01em; max-width: 32ch; }
 .hero__sub2 { color: var(--on-dark-2); font-size: 16px; max-width: 46ch; margin-top: -10px; }
 .hero__meta { font: 400 12.5px/1.6 var(--mono); color: var(--on-dark-2); border-top: 1px solid var(--line-dark); padding-top: 16px; }

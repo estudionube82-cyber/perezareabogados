@@ -29,7 +29,7 @@ LEGAL_SCHEMA = {
   "sameAs": [IG, LI],
   "employee": [
     {"@type": "Person", "name": "Juan José Pérez Aré", "jobTitle": "Abogado"},
-    {"@type": "Person", "name": "Daniel Horacek", "jobTitle": "Abogado"}
+    {"@type": "Person", "name": "Daniel Horacek", "jobTitle": "Abogado", "sameAs": ["https://www.linkedin.com/in/daniel-agustin-horacek-57960b227/"]}
   ]
 }
 
@@ -197,7 +197,7 @@ def home():
 <div><h2>Quiénes somos.</h2><p class="sec__sub">Un estudio con base en Chivilcoy que trabaja en CABA y en la Provincia de Buenos Aires.</p></div>
 <div class="people">
 <div class="person"><p class="role">Abogado · Socio</p><h3>Dr. Juan José Pérez Aré</h3><p>Abogado (UNLZ), matriculado en la Provincia de Buenos Aires y en CABA. También es psicólogo (UBA) y perito psicólogo de oficio desde 2017. Esa práctica en pericias le sirve en los casos donde se discute una lesión, un daño o una incapacidad.</p><p><a class="ulink" href="{LI}" target="_blank" rel="noopener">LinkedIn</a></p></div>
-<div class="person"><p class="role">Abogado · Socio</p><h3>Dr. Daniel Horacek</h3><p>Abogado, socio del estudio.</p></div>
+<div class="person"><p class="role">Abogado · Socio</p><h3>Dr. Daniel Horacek</h3><p>Abogado, socio del estudio.</p><p><a class="ulink" href="https://www.linkedin.com/in/daniel-agustin-horacek-57960b227/" target="_blank" rel="noopener">LinkedIn</a></p></div>
 </div>
 <table class="sheet"><tbody>
 <tr><th scope="row">Abogacía</th><td><ul><li>Universidad Nacional de Lomas de Zamora (UNLZ)</li><li>Matrícula en la Provincia de Buenos Aires</li><li><span class="mono">CPACF T° 149 F° 264</span> (CABA)</li></ul></td></tr>

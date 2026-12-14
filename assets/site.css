@@ -57,14 +57,14 @@ p, ul, ol, dl { margin: 0; }
 .btns { display: flex; flex-wrap: wrap; gap: 12px; }
 .bar .btn { min-height: 38px; padding: 0 14px; font-size: 13px; flex: none; }
 .menu-btn { display: none; margin-left: auto; min-height: 44px; min-width: 44px; background: none; border: 1px solid var(--line-dark); color: var(--on-dark); font: 500 12px/1 var(--mono); text-transform: uppercase; letter-spacing: 0.06em; padding: 0 12px; cursor: pointer; }
-@media (max-width: 1100px) {
+@media (max-width: 1280px) {
   .bar nav { display: none; }
   .menu-btn { display: inline-flex; align-items: center; }
   .bar .btn { margin-left: 0; }
   .bar.is-open nav { display: flex; flex-direction: column; position: absolute; top: var(--bar); left: 0; right: 0; background: var(--ink); border-bottom: 1px solid var(--line-dark); padding: 8px var(--gut) 16px; }
   .bar.is-open nav a { padding: 14px 0; font-size: 13px; border-bottom: 1px solid var(--line-dark); }
 }
-@media (max-width: 520px) { .brand { font-size: 14px; } .bar .btn { display: none; } }
+@media (max-width: 520px) { .brand { font-size: 13px; white-space: normal; } .bar .btn { display: none; } }
 
 /* Hero (inicio) */
 .hero { display: grid; grid-template-columns: repeat(12, 1fr); min-height: min(820px, 100svh); padding-top: var(--bar); background: var(--ink); color: var(--on-dark); }
@@ -72,6 +72,7 @@ p, ul, ol, dl { margin: 0; }
 .eyebrow { font: 500 12px/1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--stone); }
 .hero .eyebrow, .page-hero .eyebrow { color: var(--on-dark-2); }
 .hero h1 { font-weight: 700; font-size: clamp(40px, 5.4vw, 72px); line-height: 0.98; letter-spacing: -0.035em; }
+.hero h1::before { content: ""; display: block; width: 0.32em; height: 0.32em; background: var(--accent-hi); margin-bottom: 0.32em; }
 .hero__sub { font: 500 clamp(19px, 1.8vw, 23px)/1.35 var(--display); letter-spacing: -0.01em; max-width: 32ch; }
 .hero__sub2 { color: var(--on-dark-2); font-size: 16px; max-width: 46ch; margin-top: -10px; }
 .hero__meta { font: 400 12.5px/1.6 var(--mono); color: var(--on-dark-2); border-top: 1px solid var(--line-dark); padding-top: 16px; }

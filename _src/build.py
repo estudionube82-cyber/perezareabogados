@@ -21,7 +21,7 @@ LEGAL_SCHEMA = {
   "name": "Pérez Aré & Horacek Abogados",
   "url": SITE + "/",
   "image": SITE + "/og.jpg",
-  "telephone": "+5492346699176",
+  "telephone": "+5492346690714",
   "email": MAIL,
   "address": {"@type": "PostalAddress", "addressLocality": "Chivilcoy", "addressRegion": "Buenos Aires", "addressCountry": "AR"},
   "areaServed": [{"@type": "AdministrativeArea", "name": "Ciudad Autónoma de Buenos Aires"}, {"@type": "AdministrativeArea", "name": "Provincia de Buenos Aires"}],
@@ -225,7 +225,7 @@ def home():
 <div class="sec__main">
 <div><h2>Contanos tu caso.</h2><p class="sec__sub">Escribinos y te respondemos para coordinar la consulta.</p></div>
 <div class="contact">
-<a href="{wa('Hola, quiero pedir una consulta con el estudio.')}" target="_blank" rel="noopener"><span class="eyebrow">WhatsApp</span><span class="contact__v">+54 9 2346 69-9176</span></a>
+<a href="{wa('Hola, quiero pedir una consulta con el estudio.')}" target="_blank" rel="noopener"><span class="eyebrow">WhatsApp</span><span class="contact__v">+54 9 2346 69-0714</span></a>
 <a href="mailto:{MAIL}"><span class="eyebrow">Mail</span><span class="contact__v">{MAIL}</span></a>
 <a href="{IG}" target="_blank" rel="noopener"><span class="eyebrow">Instagram</span><span class="contact__v">@perezareabogados</span></a>
 <a href="{LI}" target="_blank" rel="noopener"><span class="eyebrow">LinkedIn</span><span class="contact__v">Juan José Pérez Aré</span></a>

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # Contenido del sitio perezareabogados.com.ar (vista previa). Textos en español rioplatense.
 
-WA = "5492346699176"
+WA = "5492346690714"
 MAIL = "estudiojuridicoperezare@gmail.com"
 IG = "https://www.instagram.com/perezareabogados/"
 LI = "https://www.linkedin.com/in/juan-jos%C3%A9-p%C3%A9rez-ar%C3%A9-372575233/"
